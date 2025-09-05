@@ -7,7 +7,7 @@ const MERCHANT_ID = 1231840;
 const MERCHANT_SECRET = 'MTg4ODg0NDkyNDE1MzM4Mzg2OTUxNzU3NjgyMDUwOTU0MjEzNDQ0';
 
 exports.createPayment = async (req, res) => {
-  console.log("Merchant Controller Fired");
+  console.log("Merchant Controller Firedd");
 
   const generateHash = () => {
     const hashedSecret = md5(MERCHANT_SECRET).toString().toUpperCase();
