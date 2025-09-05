@@ -4,7 +4,7 @@ const md5 = require('crypto-js/md5');
 const qs = require('qs'); // Required for form-encoding
 
 const MERCHANT_ID = 1231840;
-const MERCHANT_SECRET = 'NjA1MDgwNTQzMTYwMDYzNjg0MTE0MjkyNTk2NzUxNTMzMjQ1MzEx';
+const MERCHANT_SECRET = 'MTg4ODg0NDkyNDE1MzM4Mzg2OTUxNzU3NjgyMDUwOTU0MjEzNDQ0';
 
 exports.createPayment = async (req, res) => {
   console.log("Merchant Controller Fired");
@@ -24,9 +24,9 @@ exports.createPayment = async (req, res) => {
 
   const paymentData = {
     merchant_id: MERCHANT_ID,
-    return_url: 'https://138680a650c5.ngrok-free.app/return',
-    cancel_url: 'https://138680a650c5.ngrok-free.app/cancel', // ✅ fixed spelling
-    notify_url: 'https://138680a650c5.ngrok-free.app/ipn',
+    return_url: 'https://www.codementorian.com/return',
+    cancel_url: 'https://www.codementorian.com/cancel', // ✅ fixed spelling
+    notify_url: 'https://www.codementorian.com/ipn',
     order_id: 'ItemNo12345',
     items: 'Fitness Subscription',
     amount: amountFormatted, // ✅ match hash format
