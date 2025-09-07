@@ -41,23 +41,26 @@ exports.createPayment = async (req, res) => {
     hash: finalHash
   };
 
-  try {
-    const response = await axios.post(
-      'https://sandbox.payhere.lk/pay/checkout',
-      qs.stringify(paymentData), // ✅ form-encoded
-      {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        }
-      }
-    );
+  res.json({paymentData})
 
-    const redirectUrl = response.request.res.responseUrl;
-    res.json({ url: redirectUrl });
-  } catch (err) {
-    console.error("Payment Initiation Failed:", err.response?.data || err.message);
-    res.status(500).send("Payment initiation failed");
-  }
+  // try {
+  //   // const response = await axios.post(
+  //   //   'https://sandbox.payhere.lk/pay/checkout',
+  //   //   qs.stringify(paymentData), // ✅ form-encoded
+  //   //   {
+  //   //     headers: {
+  //   //       'Content-Type': 'application/x-www-form-urlencoded'
+  //   //     }
+  //   //   }
+  //   // );
+
+  //   // const redirectUrl = response.request.res.responseUrl;
+  //   // console.log(response.request.res)
+  //   // res.json({ url: redirectUrl });
+  // } catch (err) {
+  //   console.error("Payment Initiation Failed:", err.response?.data || err.message);
+  //   res.status(500).send("Payment initiation failed");
+  // }
 };
 
 exports.paymentReturn = (req, res) => {
