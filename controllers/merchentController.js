@@ -12,14 +12,10 @@ exports.createPayment = async (req, res) => {
     phone, address, city, country
   } = req.body;
 
-  const hashedSecret = md5(MERCHANT_SECRET).toString().toUpperCase();
-  const amountFormatted = parseFloat(amount).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    useGrouping: false
-  });
-
-  const rawString = MERCHANT_ID + order_id + amountFormatted + 'LKR' + hashedSecret;
-  const hash = md5(rawString).toString().toUpperCase();
+  let hashedSecret    = md5(MERCHANT_SECRET).toString().toUpperCase();
+  let amountFormated  = parseFloat( amount ).toLocaleString( 'en-us', { minimumFractionDigits : 2 } ).replaceAll(',', '');
+  let currency        = 'LKR';
+  let hash            = md5(MERCHANT_ID + order_id + amountFormated + currency + hashedSecret).toString().toUpperCase();
 
   const paymentData = {
     merchant_id: MERCHANT_ID,
@@ -28,8 +24,8 @@ exports.createPayment = async (req, res) => {
     notify_url: 'https://codementorian.com/ipn',
     order_id,
     items: 'Fitness Subscription',
-    amount: amountFormatted,
-    currency: 'LKR',
+    amount: amountFormated,
+    currency: currency,
     first_name,
     last_name,
     email,
