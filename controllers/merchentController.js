@@ -3,7 +3,7 @@ const axios = require('axios');
 const md5 = require('crypto-js/md5');
 const qs = require('qs'); // Required for form-encoding
 
-const MERCHANT_ID = 1231840;
+const MERCHANT_ID = "1231840";
 const MERCHANT_SECRET = 'NjA1MDgwNTQzMTYwMDYzNjg0MTE0MjkyNTk2NzUxNTMzMjQ1MzEx';
 
 exports.createPayment = async (req, res) => {
