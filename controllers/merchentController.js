@@ -13,14 +13,14 @@ exports.createPayment = async (req, res) => {
   } = req.body;
 
   let hashedSecret    = md5(MERCHANT_SECRET).toString().toUpperCase();
-  let amountFormated  = parseFloat( amount ).toLocaleString( 'en-us', { minimumFractionDigits : 2 } ).replaceAll(',', '');
+  let amountFormated = Number(amount).toFixed(2);
   let currency        = 'LKR';
   let hash            = md5(MERCHANT_ID + order_id + amountFormated + currency + hashedSecret).toString().toUpperCase();
 
   const paymentData = {
     merchant_id: MERCHANT_ID,
-    return_url: 'myapp://payment?status=success',
-    cancel_url: 'myapp://payment?status=cancel',
+    return_url: 'https://codementorian.com/return',
+    cancel_url: 'https://codementorian.com/cancel',
     notify_url: 'https://codementorian.com/ipn',
     order_id,
     items: 'Fitness Subscription',
@@ -32,7 +32,7 @@ exports.createPayment = async (req, res) => {
     phone,
     address,
     city,
-    country,
+    country:'Sri Lanka',
     hash
   };
 
