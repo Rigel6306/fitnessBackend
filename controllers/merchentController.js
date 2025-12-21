@@ -43,11 +43,14 @@ exports.createPayment = async (req, res) => {
   };
 
   try{
-  const response = await axios.post('https://sandbox.payhere.lk/pay/checkout', paymentData);
+  const response = await axios.post( 'https://sandbox.payhere.lk/pay/checkout', qs.stringify(paymentData),
+   { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } } );
   console.log('Responce from payhere',response.data)
+  res.send(response.data)
   }
   catch(err){
     console.log("Error At Payhere res", err)
+    res.send(err.response.data)
   }
 
 
