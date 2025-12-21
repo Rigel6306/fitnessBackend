@@ -12,8 +12,14 @@ exports.createPayment = async (req, res) => {
     phone, address, city, country
   } = req.body;
 
+  console.log(amount)
+  // let hashedSecret    = md5(MERCHANT_SECRET).toString().toUpperCase();
+  // let amountFormated = Number(amount).toFixed(2);
+  // let currency        = 'LKR';
+  // let hash            = md5(MERCHANT_ID + order_id + amountFormated + currency + hashedSecret).toString().toUpperCase();
+
   let hashedSecret    = md5(MERCHANT_SECRET).toString().toUpperCase();
-  let amountFormated = Number(amount).toFixed(2);
+  let amountFormated  = parseFloat( amount ).toLocaleString( 'en-us', { minimumFractionDigits : 2 } ).replaceAll(',', '');
   let currency        = 'LKR';
   let hash            = md5(MERCHANT_ID + order_id + amountFormated + currency + hashedSecret).toString().toUpperCase();
 
@@ -36,7 +42,17 @@ exports.createPayment = async (req, res) => {
     hash
   };
 
-  res.json({ paymentData });
+  try{
+const response = await axios.post('https://sandbox.payhere.lk/pay/checkout', paymentData);
+console.log('Responce from payhere',response.data)
+  }
+  catch(err){
+    console.log("Error At Payhere res", err)
+
+  }
+
+
+  
 };
 
 exports.paymentReturn = (req, res) => {
