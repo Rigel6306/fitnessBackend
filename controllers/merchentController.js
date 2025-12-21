@@ -4,7 +4,7 @@ const md5 = require('crypto-js/md5');
 const qs = require('qs'); // Required for form-encoding
 
 const MERCHANT_ID = "1231840";
-const MERCHANT_SECRET = 'MTEyMTQ1MDQyNDg1MTQ4MjgxNTEzNTI1NDA4NDgyNTc5NDg5Mzg4';
+const MERCHANT_SECRET = 'MTg4ODg0NDkyNDE1MzM4Mzg2OTUxNzU3NjgyMDUwOTU0MjEzNDQ0';
 
 exports.createPayment = async (req, res) => {
     const {
@@ -43,12 +43,11 @@ exports.createPayment = async (req, res) => {
   };
 
   try{
-const response = await axios.post('https://sandbox.payhere.lk/pay/checkout', paymentData);
-console.log('Responce from payhere',response.data)
+  const response = await axios.post('https://sandbox.payhere.lk/pay/checkout', paymentData);
+  console.log('Responce from payhere',response.data)
   }
   catch(err){
     console.log("Error At Payhere res", err)
-
   }
 
 
