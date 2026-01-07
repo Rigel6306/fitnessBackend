@@ -15,6 +15,6 @@ app.use(express.json())
 app.use('/',merchentRouter)
 
 
-app.listen(5001,()=>{
+app.listen(5001,"0.0.0.0",()=>{
     console.log("App listning on port 4000")
 })

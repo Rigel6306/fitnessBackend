@@ -4,7 +4,7 @@ const md5 = require('crypto-js/md5');
 const qs = require('qs'); // Required for form-encoding
 
 const MERCHANT_ID = "1231840";
-const MERCHANT_SECRET = 'MTg4ODg0NDkyNDE1MzM4Mzg2OTUxNzU3NjgyMDUwOTU0MjEzNDQ0';
+const MERCHANT_SECRET = 'MTgwNTg4MDc3MTAxNzMyOTIyNTIzNTgwNTY1ODMzNDU4MDg2MTA1';
 
 exports.createPayment = async (req, res) => {
     const {
@@ -58,7 +58,9 @@ res.json({ htmlForm: response.data });
 };
 
 exports.paymentReturn = (req, res) => {
+  console.log('req Return', req)  
   res.send("✅ Payment Completed Successfully");
+  
 };
 
 exports.paymentCancel = (req, res) => {
@@ -89,3 +91,7 @@ exports.paymentIPN = (req, res) => {
 
   res.sendStatus(200);
 };
+
+exports.test = async (req,res)=>{
+  console.log("Headers:", req.headers)
+}
